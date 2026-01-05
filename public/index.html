@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A secure message board where visitors can post messages using a shared password">
+  <title>Message Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <div class="container">
+      <h1>Community Message Board</h1>
+      <p class="subtitle">Share your thoughts with the community</p>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+    <div class="container">
+
+      <!-- Post Message Form -->
+      <section aria-labelledby="post-heading">
+        <h2 id="post-heading">Post a Message</h2>
+
+        <form id="message-form" novalidate>
+          <div class="form-group">
+            <label for="message-input">
+              Your Message
+              <span class="required" aria-label="required">*</span>
+            </label>
+            <textarea
+              id="message-input"
+              name="message"
+              rows="4"
+              maxlength="500"
+              required
+              aria-required="true"
+              aria-describedby="message-help message-counter"
+            ></textarea>
+            <div class="form-help">
+              <span id="message-help" class="help-text">Share your thoughts (max 500 characters)</span>
+              <span id="message-counter" class="character-counter" aria-live="polite">0/500</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password-input">
+              Password
+              <span class="required" aria-label="required">*</span>
+            </label>
+            <input
+              type="password"
+              id="password-input"
+              name="password"
+              required
+              aria-required="true"
+              aria-describedby="password-help"
+              autocomplete="off"
+            >
+            <span id="password-help" class="help-text">Enter the shared password to post</span>
+          </div>
+
+          <div
+            id="form-error"
+            class="error-message"
+            role="alert"
+            aria-live="assertive"
+            aria-atomic="true"
+          ></div>
+
+          <div
+            id="form-success"
+            class="success-message"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></div>
+
+          <button type="submit" class="btn btn-primary">
+            Post Message
+          </button>
+        </form>
+      </section>
+
+      <!-- Messages List -->
+      <section aria-labelledby="messages-heading">
+        <div class="messages-header">
+          <h2 id="messages-heading">Recent Messages</h2>
+          <button
+            id="refresh-btn"
+            class="btn btn-secondary"
+            aria-label="Refresh messages"
+          >
+            <span aria-hidden="true">↻</span> Refresh
+          </button>
+        </div>
+
+        <div
+          id="loading-indicator"
+          class="loading"
+          role="status"
+          aria-live="polite"
+          aria-label="Loading messages"
+        >
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span class="sr-only">Loading messages...</span>
+        </div>
+
+        <div
+          id="messages-container"
+          role="region"
+          aria-label="Message list"
+          aria-live="polite"
+        >
+          <p class="no-messages">No messages yet. Be the first to post!</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p>&copy; 2026 Community Message Board. All messages are public and subject to moderation.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
